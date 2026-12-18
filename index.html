@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circuit Demos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <h1>Circuit Demos</h1>
+      </div>
+
+      <nav class="module-nav" id="moduleNav" aria-label="Circuit modules">
+        <!-- Populated by js/app.js -->
+      </nav>
+
+      <div class="top-actions">
+        <button id="soundToggleBtn" class="chunky-btn icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="clearWiresBtn" class="chunky-btn secondary-btn">Clear Wires</button>
+        <button id="resetBtn" class="chunky-btn accent-btn">Reset</button>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <div class="canvas-card">
+        <canvas id="circuitCanvas"></canvas>
+      </div>
+      <div class="status-bar" id="statusBar">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Drag from one terminal to another to draw a wire.</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Zoomed-In Component Popup Modal -->
+  <div class="modal-backdrop hidden" id="popupModal" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="popupBadge">INSIDE VIEW</span>
+          <h2 id="popupTitle">Component Interior</h2>
+        </div>
+        <button id="closePopupBtn" class="chunky-btn icon-btn close-btn" aria-label="Close popup">✕</button>
+      </div>
+
+      <div class="modal-canvas-wrap">
+        <canvas id="popupCanvas"></canvas>
+      </div>
+
+      <div class="modal-footer">
+        <p id="popupDescription"></p>
+        <div class="modal-controls" id="popupControls"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/batteries.js"></script>
+  <script src="js/leds.js"></script>
+  <script src="js/piezo.js"></script>
+  <script src="js/switch.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
